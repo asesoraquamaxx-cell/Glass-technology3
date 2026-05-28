@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GLASS TECHNOLOGY | Parabrisas Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&amp;family=Montserrat:wght@300;400;600&amp;family=Sora:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121414",
+                        "primary-fixed": "#c6e7ff",
+                        "secondary": "#c5c6ca",
+                        "on-background": "#e2e2e2",
+                        "surface-container-low": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "outline-variant": "#3e4850",
+                        "outline": "#87929b",
+                        "surface-container": "#1e2020",
+                        "primary-container": "#00aeef",
+                        "on-secondary-fixed": "#191c1e",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#2f3131",
+                        "secondary-fixed": "#e1e2e6",
+                        "surface-container-highest": "#333535",
+                        "tertiary": "#c9c6c5",
+                        "secondary-container": "#44474a",
+                        "primary-fixed-dim": "#82cfff",
+                        "surface-variant": "#333535",
+                        "inverse-primary": "#00658d",
+                        "on-error": "#690005",
+                        "tertiary-container": "#a5a2a2",
+                        "on-primary-fixed": "#001e2d",
+                        "on-tertiary-container": "#3a3939",
+                        "tertiary-fixed-dim": "#c9c6c5",
+                        "on-surface-variant": "#bdc8d1",
+                        "surface-bright": "#37393a",
+                        "on-primary": "#00344b",
+                        "on-secondary": "#2e3133",
+                        "on-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#121414",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary": "#82cfff",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#313030",
+                        "on-secondary-container": "#b3b5b8",
+                        "surface-tint": "#82cfff",
+                        "surface-container-high": "#282a2b",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "secondary-fixed-dim": "#c5c6ca",
+                        "on-primary-container": "#003e58",
+                        "surface-dim": "#121414",
+                        "surface-container-lowest": "#0c0f0f",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-fixed-variant": "#004c6b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "accent-label": ["Sora"],
+                        "body-md": ["Montserrat"],
+                        "display-lg": ["Orbitron"],
+                        "body-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Orbitron"],
+                        "headline-lg": ["Orbitron"]
+                    },
+                    "fontSize": {
+                        "accent-label": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 174, 239, 0.5);
+            box-shadow: 0 0 50px rgba(0, 174, 239, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-8px);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(130, 207, 255, 0.6);
+        }
+        .metallic-btn {
+            background: linear-gradient(135deg, #e2e2e2 0%, #ffffff 50%, #bdc8d1 100%);
+            color: #050505;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        .metallic-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .metallic-btn:hover::after {
+            opacity: 0.3;
+        }
+        .cinematic-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 174, 239, 0.1) 0%, transparent 80%);
+            animation: slow-pulse 10s ease-in-out infinite;
+        }
+        @keyframes slow-pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .gradient-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(130, 207, 255, 0.5) 50%, transparent 100%);
+        }
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #82cfff, #00aeef);
+            z-index: 110;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 2.8s cubic-bezier(0.2, 0, 0.2, 1), transform 2.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .parallax-bg {
+            transition: transform 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+            will-change: transform;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00aeef; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll 40s linear infinite;
+        }
+        .magnetic-btn-wrap {
+            transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container/30 selection:text-primary overflow-x-hidden">
+<div class="scroll-progress" id="progressBar"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-[100] bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-all duration-300">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-2">
+<span class="font-display-lg text-xl sm:text-2xl md:text-headline-lg font-bold tracking-widest text-on-surface">GLASS <span class="text-primary-container">TECHNOLOGY</span></span>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden lg:flex items-center gap-8">
+<a class="font-accent-label text-accent-label text-primary border-b-2 border-primary pb-1 transition-all duration-300" href="#servicios">Servicios</a>
+<a class="font-accent-label text-accent-label text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#marcas">Marcas</a>
+<a class="font-accent-label text-accent-label text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#nosotros">Nosotros</a>
+<a class="font-accent-label text-accent-label text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#galeria">Galería</a>
+<a class="font-accent-label text-accent-label text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#contacto">Contacto</a>
+<button class="magnetic-btn-wrap ml-4">
+<div class="metallic-btn px-6 py-3 rounded-lg font-accent-label text-accent-label font-bold whitespace-nowrap">
+                    RESERVAR AHORA
+                </div>
+</button>
+</nav>
+<!-- Mobile/Tablet Toggle -->
+<button aria-label="Toggle Menu" class="lg:hidden flex flex-col gap-1.5 p-2 focus:outline-none z-[120]" id="menu-toggle">
+<div class="w-6 h-0.5 bg-on-surface transition-all duration-300"></div>
+<div class="w-6 h-0.5 bg-on-surface transition-all duration-300"></div>
+<div class="w-6 h-0.5 bg-on-surface transition-all duration-300"></div>
+</button>
+</div>
+<!-- Mobile Sidebar Menu -->
+<div class="fixed inset-y-0 right-0 w-[280px] bg-surface-container-high z-[110] shadow-2xl lg:hidden flex flex-col p-8 pt-24 gap-6 border-l border-white/10" id="mobile-menu">
+<a class="font-accent-label text-lg text-primary" href="#servicios">Servicios</a>
+<a class="font-accent-label text-lg text-on-surface" href="#marcas">Marcas</a>
+<a class="font-accent-label text-lg text-on-surface" href="#nosotros">Nosotros</a>
+<a class="font-accent-label text-lg text-on-surface" href="#galeria">Galería</a>
+<a class="font-accent-label text-lg text-on-surface" href="#contacto">Contacto</a>
+<div class="mt-auto">
+<button class="w-full metallic-btn py-4 rounded-lg font-accent-label text-accent-label font-bold">
+                RESERVAR AHORA
+            </button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury Sports Car" class="w-full h-full object-cover opacity-40 parallax-bg scale-110" id="hero-parallax" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoGhICT_1hSm5g_3B-vqbq-Kecd_87Zkg_tpufBUD3QzGgALo1v3oePVP1Jcx3aLGLrWDMh1h4Wm9NrrtKFzMUnczj-fHCd6rOTKgUQ1Db9ORAbZJobbSrWX36RWpoMD3HuAFuXMhy8tYgtMuGh7qh4qClPlwpWieFJCQQdVeqWc_6t8IDRK2Rxbs1uKuSBuU4X4rFRP2ToiiigJu37UsOqWbWn5Z5KcaX1LWQMjrCBtb_og8DpT8hIZYNP0AYpRAje9KI4Ng4cw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50"></div>
+<div class="absolute inset-0 cinematic-glow pointer-events-none"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-5xl mx-auto py-24">
+<div class="mb-8 flex justify-center reveal">
+<img alt="Glass Technology Logo" class="w-48 sm:w-64 md:w-96 max-w-full h-auto drop-shadow-[0_0_40px_rgba(0,174,239,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6EpM0jIyh9zsrtWeK2ghcRYdJlea0SaseEcT9V9lddR7QEqjxH7_Yr7fOvrXuVY_tmHXmsSm2uml_GJ_-JlMdVJGu3vGPAjaHiCFkmLEB8mturaa6HT9-TuzvekUyMzkwyBZvCGAPECKRvB_fKlERD4MtEjxyM8XXNXGMPPNJr9pFhQ_WkomstM3yysO044mW2wiWEzrsyTTb3FGO7qT3HVUI3uZmxQll7lR2jD0JtwPR341mvI1lhc64_fM3HSk9wWwMpK2OqA"/>
+</div>
+<h1 class="font-headline-lg text-3xl sm:text-4xl md:text-display-lg text-on-surface mb-6 leading-tight tracking-tight uppercase reveal" style="transition-delay: 0.4s">
+            PARABRISAS PREMIUM PARA <br class="hidden sm:block"/> <span class="text-primary-container text-glow">AUTOS DE ALTA GAMA</span>
+</h1>
+<p class="font-body-lg text-base sm:text-lg md:text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto reveal" style="transition-delay: 0.8s">
+            Venta e instalación profesional con atención exclusiva a domicilio. La seguridad de su vehículo en manos expertas.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center reveal" style="transition-delay: 1.2s">
+<div class="magnetic-btn-wrap w-full sm:w-auto">
+<button class="w-full sm:w-auto metallic-btn px-10 py-4 rounded-xl font-accent-label text-accent-label font-bold text-lg">
+                    RESERVAR AHORA
+                </button>
+</div>
+<button class="w-full sm:w-auto border border-primary-container text-primary-container px-10 py-4 rounded-xl font-accent-label text-accent-label font-bold text-lg flex items-center justify-center gap-2 hover:bg-primary-container/10 transition-all shadow-[0_0_20px_rgba(0,174,239,0.1)] duration-300">
+<span class="material-symbols-outlined">forum</span>
+                WHATSAPP
+            </button>
+</div>
+</div>
+<div class="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary-container">expand_more</span>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-16 sm:py-24 px-4 sm:px-8 lg:px-16 bg-surface max-w-[1440px] mx-auto" id="servicios">
+<div class="text-center mb-12 sm:mb-16 reveal">
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface uppercase mb-4">Servicio de Clase Mundial</h2>
+<div class="gradient-divider w-48 mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-gutter" id="benefits-grid">
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">shield_with_heart</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Máxima seguridad</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Utilizamos cristales de grado automotriz certificados que garantizan la integridad estructural de su vehículo.</p>
+</div>
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">verified</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Calidad premium</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Cada pieza instalada cumple con los estándares más exigentes de claridad óptica y durabilidad.</p>
+</div>
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">engineering</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Instalación profesional</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Técnicos especializados con años de experiencia en marcas de lujo como BMW, Audi y Porsche.</p>
+</div>
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">home_work</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Atención a domicilio</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Nos trasladamos a su residencia o oficina, brindando comodidad y discreción en cada servicio.</p>
+</div>
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">directions_car</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Compatibilidad premium</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Contamos con stock especializado para todas las marcas y modelos de alta gama en el mercado.</p>
+</div>
+<div class="glass-card p-6 sm:p-10 rounded-2xl flex flex-col items-center text-center group reveal">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container group-hover:text-surface text-4xl transition-colors duration-300">timer</span>
+</div>
+<h3 class="font-headline-lg text-xl mb-4">Atención rápida</h3>
+<p class="text-on-surface-variant font-body-md text-sm sm:text-base">Protocolos de respuesta inmediata para que su vehículo vuelva a la carretera en tiempo récord.</p>
+</div>
+</div>
+</section>
+<!-- Brands Carousel -->
+<section class="py-12 sm:py-16 bg-surface-container-lowest border-y border-white/5 overflow-hidden reveal" id="marcas">
+<div class="flex items-center gap-6 sm:gap-12 animate-scroll whitespace-nowrap px-4 md:px-margin-desktop" id="brand-logos">
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">BMW</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">AUDI</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">MERCEDES-BENZ</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">PORSCHE</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">LEXUS</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">LAND ROVER</span>
+<!-- Duplicated for seamless loop -->
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">BMW</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">AUDI</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">MERCEDES-BENZ</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">PORSCHE</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">LEXUS</span>
+<span class="font-display-lg text-on-surface/30 px-6 sm:px-12 text-2xl sm:text-3xl transition-all hover:text-primary-container duration-300">LAND ROVER</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-16 sm:py-24 px-4 sm:px-8 lg:px-16 max-w-[1440px] mx-auto overflow-hidden" id="nosotros">
+<div class="flex flex-col lg:flex-row items-center gap-10 sm:gap-16">
+<div class="w-full lg:w-1/2 relative group reveal">
+<div class="absolute -inset-4 bg-primary-container/20 blur-3xl opacity-30 group-hover:opacity-60 transition-opacity duration-1000"></div>
+<div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-video">
+<img alt="High Tech Garage" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlPi2dMeLtSv2kPw0W8om2Wg0Awfw4fdxZr5syId6q6aBaZhqAL0zsaEdBgxQ9YGowEgBi9dESX14yvgUTwWDqha-hv5W2rdcdwfHsRq3XkI338s_SRTG6dlDEnUtn5prS9Aeho5so5ntzppYEJw4jpG4iZs4xxr4y1preKTnJXYm70zZqA5Eu5SBqwKz16qhQe0vbVnwJchPeVr4zQgJ6HPFX8XzSy3Qcw3EMgn8fGw1rwKj4wurQj11cHaan-8P4JA5Xhg4kxg"/>
+</div>
+</div>
+<div class="w-full lg:w-1/2 reveal" style="transition-delay: 0.4s">
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface mb-6 sm:mb-8 uppercase leading-tight">Experiencia, Tecnología <br class="hidden sm:block"/> <span class="text-primary-container">&amp; Precisión</span></h2>
+<p class="font-body-lg text-sm sm:text-base md:text-body-lg text-on-surface-variant leading-relaxed mb-8">
+                En <span class="text-primary font-semibold">Glass Technology</span> combinamos tecnología de vanguardia, precisión milimétrica y años de experiencia para ofrecer el servicio premium más confiable en instalación de parabrisas para vehículos de alta gama.
+            </p>
+<div class="space-y-4 sm:space-y-6" id="about-features">
+<div class="flex items-center gap-4 reveal">
+<span class="material-symbols-outlined text-primary text-xl sm:text-2xl transition-all duration-300" data-weight="fill">verified_user</span>
+<span class="font-accent-label text-sm sm:text-base text-on-surface duration-300">Materiales originales garantizados</span>
+</div>
+<div class="flex items-center gap-4 reveal">
+<span class="material-symbols-outlined text-primary text-xl sm:text-2xl transition-all duration-300" data-weight="fill">precision_manufacturing</span>
+<span class="font-accent-label text-sm sm:text-base text-on-surface duration-300">Equipamiento de diagnóstico digital</span>
+</div>
+<div class="flex items-center gap-4 reveal">
+<span class="material-symbols-outlined text-primary text-xl sm:text-2xl transition-all duration-300" data-weight="fill">person_pin_circle</span>
+<span class="font-accent-label text-sm sm:text-base text-on-surface duration-300">Servicio personalizado VIP</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mobile Service Focus -->
+<section class="relative py-20 sm:py-32 bg-surface-container-low overflow-hidden">
+<div class="absolute inset-0 opacity-10 parallax-bg" id="service-dots" style="background-image: radial-gradient(circle at 2px 2px, #00aeef 1px, transparent 0); background-size: 40px 40px;"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 text-center">
+<div class="inline-flex items-center justify-center p-4 sm:p-6 rounded-full bg-primary-container/20 border border-primary-container/30 mb-8 animate-pulse reveal">
+<span class="material-symbols-outlined text-primary-container text-4xl sm:text-5xl">airport_shuttle</span>
+</div>
+<h2 class="font-display-lg text-2xl sm:text-4xl md:text-5xl text-on-surface uppercase mb-6 tracking-widest reveal" style="transition-delay: 0.4s">SOLO ATENDEMOS A <span class="text-primary">DOMICILIO</span></h2>
+<p class="font-body-lg text-sm sm:text-base md:text-body-lg text-on-surface-variant max-w-3xl mx-auto mb-10 sm:mb-12 reveal" style="transition-delay: 0.8s">
+            Su tiempo es lo más valioso. Por eso, hemos optimizado nuestra logística para llevar el taller premium a la puerta de su hogar o centro de trabajo, sin comprometer la calidad del acabado.
+        </p>
+<div class="magnetic-btn-wrap reveal" style="transition-delay: 1.2s">
+<button class="metallic-btn w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 rounded-full font-headline-lg text-base sm:text-lg flex items-center justify-center gap-4 mx-auto group hover:shadow-[0_0_40px_rgba(255,255,255,0.2)] transition-all duration-300">
+                AGENDAR CITA AHORA
+                <span class="material-symbols-outlined group-hover:translate-x-3 transition-transform duration-300">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-16 sm:py-24 bg-surface max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16" id="galeria">
+<div class="text-center mb-12 sm:mb-16 reveal">
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface uppercase mb-4 tracking-tighter">Portafolio de Excelencia</h2>
+<div class="gradient-divider w-64 mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="gallery-grid">
+<div class="group relative overflow-hidden rounded-2xl h-64 sm:h-80 reveal">
+<img alt="Porsche Installation" class="w-full h-full object-cover transition-transform duration-1000 ease-in-out group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP4p8L9iu3Xpiq_OV49bBv9b3AHis1pWSHj3BGwzvIGrfT6jhi1rTuhMReswpUJpUiEH-uJ3-vc6KaRZ3T-Wm_nm8AfXnPtDEXMnszcMiJLP7Lgi1uCTopbqXOOO6y8yeOqk2h4Sd1jlgQq4mzLx3T1JjGZ3wcUtSnbdmEeJ2bfMUMyJSpoT18uHUmBBiwPlL1vEw1Cd__gygJMlrsb9DG85iqT2R0McWDCF_Xt1ISKsW4QgYbeGdmbMvV2_fuxNOPJ_wr2fKUFg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-90 transition-opacity flex items-end p-6 sm:p-8 duration-300">
+<div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-1000">
+<h4 class="font-headline-lg text-base sm:text-lg text-primary">Porsche Carrera</h4>
+<p class="font-body-md text-xs sm:text-sm text-on-surface-variant">Cambio de Parabrisas Original</p>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-2xl h-64 sm:h-80 sm:col-span-2 reveal">
+<img alt="Audi Detail" class="w-full h-full object-cover transition-transform duration-1000 ease-in-out group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrFJ1qUPGMzoYHfn2Y2PmxCJpVHdT8r3dDuTj1-eq_GbpNdlDlYhKBzvVmdct_nhuYYZc_0IwQeDU-JT8y0nwsm5Fvm3T5DGCEHJ0ldpqtT_K-H4oRuBPrTJplMkzFgWrST1y1S3ugOKVu0IW4JpZsi3G_HsTlkx5oCqyP1qQa1lcy_jvx2VNYPuia2z28zHQi3xtFwuAq4CeBXyHmtORrwqU7gCDY1Gk2TmY3ZCB8H01e4A50rERFeXa6aSbnv4IH5gwXFcJCcg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-90 transition-opacity flex items-end p-6 sm:p-8 duration-300">
+<div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-1000">
+<h4 class="font-headline-lg text-base sm:text-lg text-primary">Audi RS6 Avant</h4>
+<p class="font-body-md text-xs sm:text-sm text-on-surface-variant">Calibración de Sensores ADAS</p>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-2xl h-64 sm:h-80 sm:col-span-2 reveal">
+<img alt="BMW X5" class="w-full h-full object-cover transition-transform duration-1000 ease-in-out group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURYX6pcwbAASS4DpoQfYad6FgEP-IJ0glAEKbUP0Utt94upAi8FcZSF7seaQR3sZItPcMO6_jPb8b6BPQeZ003hCojNGaVhE4jQwg16tWqaWsIdeD9fAwQ_8vDHrtXWeMTeAkEOa2h5mXJpYsBStHD_lcRDaIudb8X-nwKlqkMX0xaUP1tWanz6E4JneYN_YAFHIk26jOQm-6Ue_9O2jBoXLCnCfhS5D5wiehlyS3R0CzE0wXSveoBWuQY0BbXRoV5cOPXFEiZw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-90 transition-opacity flex items-end p-6 sm:p-8 duration-300">
+<div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-1000">
+<h4 class="font-headline-lg text-base sm:text-lg text-primary">BMW X Series</h4>
+<p class="font-body-md text-xs sm:text-sm text-on-surface-variant">Instalación Térmica Premium</p>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-2xl h-64 sm:h-80 reveal">
+<img alt="Luxury Interior" class="w-full h-full object-cover transition-transform duration-1000 ease-in-out group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS8T77LBSNYZFj3j-yP0bW-m1-HikhNEQX3xQld9Pej26I_6335X5iFyWSGR7aOsk3514IpNNPEBOhGj7ZP2irjsP_KdgH3P1Y2EtzE-CRadpBMIeJhq5TVUTx7PaWrLIDR_PQ4UXsHcDr_H-MiRv6RnZutLgkH3ZBHuacJl72GLY8fZ33QhCQwYt8-PrAO3r6y9AphJbI9QMXAubJL5u3asPCXK5AsijajPCIev0tG94Wmu7rs3KYYJ8SdDi_b6VsD1hiLRztGg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-90 transition-opacity flex items-end p-6 sm:p-8 duration-300">
+<div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-1000">
+<h4 class="font-headline-lg text-base sm:text-lg text-primary">Mercedes-Benz S Class</h4>
+<p class="font-body-md text-xs sm:text-sm text-on-surface-variant">Laminado de Alta Resistencia</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-16 sm:py-24 px-4 sm:px-8 lg:px-16 bg-surface-container-lowest max-w-[1440px] mx-auto overflow-hidden">
+<div class="text-center mb-12 sm:mb-16 reveal">
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface uppercase mb-4">Experiencias de Clientes</h2>
+<div class="gradient-divider w-32 mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-gutter" id="testimonials-grid">
+<div class="glass-card p-6 sm:p-8 rounded-2xl border border-white/5 reveal">
+<div class="flex gap-1 mb-4 text-primary-container">
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-sm sm:text-base text-on-surface-variant mb-6 italic">"El servicio a domicilio fue impecable. Cambiaron el parabrisas de mi Porsche 911 en mi propio garaje con una precisión que nunca había visto. Altamente recomendados."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-accent-label text-sm sm:text-base text-on-surface">Ricardo S.</p>
+<p class="text-xs text-on-surface-variant">Propietario de Porsche</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 sm:p-8 rounded-2xl border border-white/5 reveal">
+<div class="flex gap-1 mb-4 text-primary-container">
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-sm sm:text-base text-on-surface-variant mb-6 italic">"Increíble atención. Los sensores de mi BMW quedaron perfectamente calibrados tras el cambio de cristal. La calidad del material es indistinguible de la original."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-accent-label text-sm sm:text-base text-on-surface">Carolina M.</p>
+<p class="text-xs text-on-surface-variant">Propietaria de BMW</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 sm:p-8 rounded-2xl border border-white/5 reveal">
+<div class="flex gap-1 mb-4 text-primary-container">
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined transition-all" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-sm sm:text-base text-on-surface-variant mb-6 italic">"Muy profesionales y puntuales. Me ahorraron mucho tiempo al venir a mi oficina. El trato fue excepcional y el resultado final impecable."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-accent-label text-sm sm:text-base text-on-surface">Andrés L.</p>
+<p class="text-xs text-on-surface-variant">Propietario de Audi</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="relative py-16 sm:py-32 bg-surface overflow-hidden border-t border-white/5" id="contacto">
+<div class="absolute bottom-0 right-0 w-full sm:w-1/2 h-full bg-gradient-to-tl from-primary-container/10 to-transparent pointer-events-none opacity-40"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-24 items-center">
+<div class="reveal">
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface uppercase mb-6 sm:mb-8">Contáctanos ahora</h2>
+<p class="font-body-lg text-sm sm:text-base md:text-body-lg text-on-surface-variant mb-8 sm:mb-10 leading-relaxed">Estamos listos para brindarle el mejor servicio para su vehículo. Comuníquese directamente con nuestros especialistas.</p>
+<div class="space-y-6 mb-12">
+<div class="flex items-center gap-6 sm:gap-8 p-4 sm:p-6 rounded-2xl glass-card w-fit group">
+<span class="material-symbols-outlined text-primary text-3xl sm:text-4xl group-hover:scale-110 transition-transform duration-300">phone_iphone</span>
+<div class="flex flex-col">
+<a class="font-display-lg text-xl sm:text-2xl md:text-3xl text-on-surface hover:text-primary transition-colors duration-1000" href="tel:981594713">981 594 713</a>
+<a class="font-display-lg text-xl sm:text-2xl md:text-3xl text-on-surface hover:text-primary transition-colors duration-1000" href="tel:974733179">974 733 179</a>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-6 sm:p-12 rounded-3xl border border-primary-container/20 reveal" style="transition-delay: 0.5s">
+<h3 class="font-headline-lg text-xl sm:text-2xl mb-8 sm:mb-10 uppercase text-primary">Solicitar Presupuesto</h3>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-accent-label text-xs sm:text-sm text-on-surface-variant uppercase tracking-widest">Vehículo (Marca/Modelo)</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface p-4 transition-all duration-300" placeholder="Ej. BMW X5 2023" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-accent-label text-xs sm:text-sm text-on-surface-variant uppercase tracking-widest">Teléfono de contacto</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface p-4 transition-all duration-300" placeholder="987 654 321" type="tel"/>
+</div>
+<div class="magnetic-btn-wrap pt-4">
+<button class="w-full metallic-btn py-4 sm:py-5 rounded-xl font-headline-lg text-base sm:text-lg uppercase tracking-wider hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]" type="button">
+                            RESERVAR SERVICIO
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-12 sm:py-20 border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-4 sm:px-8 lg:px-16 max-w-[1440px] mx-auto gap-10">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface mb-4">GLASS <span class="text-primary">TECHNOLOGY</span></span>
+<p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant text-center md:text-left max-w-sm transition-colors duration-1000">
+                © 2024 GLASS TECHNOLOGY. Venta e Instalación de Parabrisas Premium. Especialistas en vehículos de alta gama.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-6 sm:gap-8">
+<a class="font-body-md text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Privacidad</a>
+<a class="font-body-md text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Términos</a>
+<a class="font-body-md text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Soporte</a>
+</div>
+<div class="flex gap-4 sm:gap-6">
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary-container/20 hover:border-primary-container transition-all cursor-pointer group duration-300">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary transition-colors duration-300">public</span>
+</div>
+<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary-container/20 hover:border-primary-container transition-all cursor-pointer group duration-300">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary transition-colors duration-300">alternate_email</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Floating WhatsApp Icon -->
+<div class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-[150] group">
+<div class="absolute -inset-6 bg-primary-container/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+<a class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-primary-container text-surface rounded-full shadow-[0_8px_40px_rgba(0,174,239,0.4)] hover:scale-110 active:scale-95 transition-all duration-300" href="https://wa.me/981594713" target="_blank">
+<span class="material-symbols-outlined text-3xl sm:text-4xl" style="font-variation-settings: 'FILL' 1;">forum</span>
+</a>
+</div>
+<script>
+    // Navigation Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = menuToggle.querySelectorAll('div');
+
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        // Toggle hamburger icon animation
+        menuIcon[0].classList.toggle('rotate-45');
+        menuIcon[0].classList.toggle('translate-y-2');
+        menuIcon[1].classList.toggle('opacity-0');
+        menuIcon[2].classList.toggle('-rotate-45');
+        menuIcon[2].classList.toggle('-translate-y-2');
+    });
+
+    // Close menu when clicking links
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuIcon[0].classList.remove('rotate-45', 'translate-y-2');
+            menuIcon[1].classList.remove('opacity-0');
+            menuIcon[2].classList.remove('-rotate-45', '-translate-y-2');
+        });
+    });
+
+    // Smooth scroll progress indicator
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+        
+        // Subtle Cinematic Parallax
+        const heroBg = document.getElementById('hero-parallax');
+        const serviceDots = document.getElementById('service-dots');
+        let offset = winScroll * 0.08;
+        if (heroBg) heroBg.style.transform = `translateY(${offset}px) scale(1.1)`;
+        if (serviceDots) serviceDots.style.transform = `translateY(${-offset * 0.4}px)`;
+    };
+
+    // Intersection Observer for slow, cinematic reveal animations
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    };
+
+    const observer = new IntersectionObserver(revealCallback, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px"
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Stagger delays for grids (minimum 0.4s) - Only apply stagger on desktop to avoid weird scroll jumps on mobile
+    if (window.innerWidth > 768) {
+        const grids = ['#benefits-grid', '#gallery-grid', '#about-features', '#testimonials-grid'];
+        grids.forEach(gridId => {
+            const grid = document.querySelector(gridId);
+            if (grid) {
+                const children = grid.querySelectorAll('.reveal');
+                children.forEach((child, i) => {
+                    const baseDelay = parseFloat(child.style.transitionDelay) || 0;
+                    child.style.transitionDelay = `${baseDelay + (i * 0.2)}s`;
+                });
+            }
+        });
+    }
+
+    // High-end Magnetic effect for primary elements
+    document.querySelectorAll('.magnetic-btn-wrap').forEach(wrap => {
+        wrap.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return; // Disable on touch/small screens
+            const btn = wrap.querySelector('button, div.metallic-btn');
+            const rect = wrap.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+        });
+
+        wrap.addEventListener('mouseleave', (e) => {
+            const btn = wrap.querySelector('button, div.metallic-btn');
+            if(btn) btn.style.transform = `translate(0px, 0px)`;
+        });
+    });
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body></html>
